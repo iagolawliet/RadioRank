@@ -1,0 +1,102 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="RadioOficial.Site" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <title>Radiorank</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="IMGS bases/Disco-Vinil.png">
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <header id="cabeca">
+            <!--Logo-->
+            <a href="../Default.aspx">
+                <img id="logo" src="RadioRank-Logo.png" alt="Logo">
+            </a>
+
+            <!--Textos com links clicáveis-->
+            <h3 class="textos-cabeca"><a href="../top-albuns.aspx" class="link-limpo">Top Albuns</a></h3>
+            <h3 class="textos-cabeca"><a href="../top-musicas.aspx" class="link-limpo">Top Músicas</a></h3>
+            <h3 class="textos-cabeca"><a href="../recentes.aspx" class="link-limpo">Recentes</a></h3>
+
+            <!--Barra de Pesquisa-->
+            <asp:Panel ID="Panel1" DefaultButton="botaoPesquisa" runat="server">
+            <asp:TextBox ID="pesquisar" placeholder="pesquisar..." Style="font-size: 16px; color: white; border-radius: 5px; border: solid 0px; box-shadow: 0px 0px 2px white; background-color: rgb(61, 61, 61); padding: 8px; width: 250px;"
+                
+
+                runat="server"></asp:TextBox> <asp:Button runat="server"  Style="display:none;" ID="botaoPesquisa" OnClick="botaoPesquisa_Click"> </asp:Button></asp:Panel>
+
+            <h3 class="textos-cabeca" style="margin-right: 20px; margin-left: auto;">
+                <asp:HyperLink ID="Login" CssClass="linkSemCorVisitado" NavigateUrl="~/tela-login.aspx" runat="server">Login</asp:HyperLink>
+                <asp:LinkButton ID="deslogar" Style="text-decoration: none; display: inline-block; margin-right: 15px;"
+                    OnClick="deslogar_Click" Visible="false" ForeColor="White" runat="server">Logout</asp:LinkButton>
+                <asp:HyperLink ID="addMusica" Visible="false" CssClass="linkSemCorVisitado" NavigateUrl="~/adicionar-musica.aspx" runat="server">Adicionar Música</asp:HyperLink>
+                <asp:HyperLink ID="addAlbum" Visible="false" CssClass="linkSemCorVisitado" NavigateUrl="~/adiciona-album.aspx" runat="server">Adicionar Album</asp:HyperLink>
+
+
+            </h3>
+        </header>
+
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <footer id="rodape">
+
+            <div style="display: block;">
+                <h1 class="texto-titulo" style="margin-right: 25px;">Sobre</h1>
+                <h2 class="textos-cabeca" style="margin-right: 25px;">Site concebido durante o curso de Análise e Desenvolvimento<br>
+                    de Sistemas, na matéria de Linguagem de Programação II, como uma<br>
+                    prova final.
+                </h2>
+            </div>
+
+            <div style="display: block;">
+                <h1 class="texto-titulo" style="margin-left: 25px; margin-right: 25px;">Desenvolvedores</h1>
+                <h2 class="textos-cabeca" style="margin-left: 25px; margin-right: 25px;">Iago Monteiro do Nascimento<br>
+                    Gabriel Cesar Pirinetti<br>
+                </h2>
+            </div>
+
+            <div style="display: block;">
+                <h1 class="texto-titulo" style="margin-left: 25px; margin-right: 25px;">Ferramentas/Linguagens</h1>
+                <h2 class="textos-cabeca" style="margin-left: 25px; margin-right: 25px;">Visual Studio<br>
+                    Visual Studio Code<br>
+                    HTML e CSS<br>
+                    C#<br>
+                    SQL<br>
+                    Javascript<br>
+                </h2>
+            </div>
+
+        </footer>
+
+    </form>
+</body>
+
+
+</html>
+
+<style>
+    .linkSemCorVisitado {
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        margin-right: 15px;
+    }
+
+        .linkSemCorVisitado:visited {
+            color: white;
+        }
+</style>
